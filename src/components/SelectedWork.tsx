@@ -1,26 +1,268 @@
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight, Code2, Globe } from "lucide-react";
 
-const technologies = [
-  "Flutter",
-  "C#",
-  ".NET",
-  "PostgreSQL",
-  "Supabase",
+type ProjectLink = {
+  label: string;
+  href: string;
+  icon: "code" | "live";
+};
+
+type Project = {
+  slug: string;
+  number: string;
+  label: string;
+  title: string;
+  subtitle: string;
+  image: { src: string; alt: string };
+  overview: string[];
+  stackLabel: string;
+  stack: string[];
+  features: string[];
+  role: string;
+  platform: string;
+  links: ProjectLink[];
+};
+
+const projects: Project[] = [
+  {
+    slug: "paceup",
+    number: "001",
+    label: "Featured Project",
+    title: "PaceUp",
+    subtitle: "Fitness & Social Mobile Application",
+    image: {
+      src: "/images/paceup-showcase.png",
+      alt: "PaceUp fitness application showcasing activity tracking, challenges, goals and personal records",
+    },
+    overview: [
+      "PaceUp is a fitness and social mobile application designed to make physical activity more engaging through activity tracking, personal goals, challenges, performance records and community interaction.",
+      "I led the product and engineering development, building the Flutter mobile application and C# / .NET backend. The platform uses PostgreSQL and Supabase for data management and backend services.",
+    ],
+    stackLabel: "Engineering Stack",
+    stack: ["Flutter", "C#", ".NET", "PostgreSQL", "Supabase"],
+    features: [
+      "Activity Tracking",
+      "Streaks",
+      "Challenges",
+      "Personal Records",
+      "Goals",
+      "Leaderboard",
+      "Social & Following",
+      "Authentication",
+      "User Profiles",
+    ],
+    role: "Product & Engineering",
+    platform: "Flutter · .NET API",
+    links: [{ label: "View source code", href: "https://github.com/ruzzidanali/PaceUp", icon: "code" }],
+  },
+  {
+    slug: "studio-kilat",
+    number: "002",
+    label: "Creative Development",
+    title: "Studio Kilat",
+    subtitle: "Interactive Agency Website · Concept",
+    image: {
+      src: "/images/studio-kilat-showcase.jpg",
+      alt: "Studio Kilat website: three phones showing the Monsoon Radio, Pasar Malam Live and Orchid Atlas app designs under the headline Digital work that strikes",
+    },
+    overview: [
+      "Studio Kilat is an Awwwards-style website for a fictional Kuala Lumpur creative studio, built to push motion, WebGL and interaction design on the web.",
+      "I designed and built it in Next.js: custom GLSL shaders turn every photo into water you can touch, a scroll-driven 3D showcase floats real phone models built in Three.js, and each case study includes a working demo of the product so visitors can try it for themselves.",
+    ],
+    stackLabel: "Front-end Stack",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js / R3F", "GLSL"],
+    features: [
+      "WebGL Ripple Images",
+      "3D Phone Showcase",
+      "Interactive App Demos",
+      "Page Transitions",
+      "Smooth Scrolling",
+      "Pinned Scroll Story",
+      "Animated Preloader",
+      "Magnetic UI",
+      "Web Audio",
+    ],
+    role: "Design & Front-end",
+    platform: "Next.js · Vercel",
+    links: [
+      { label: "Visit live site", href: "https://studio-kilat.vercel.app", icon: "live" },
+      { label: "View source code", href: "https://github.com/ruzzidanali/studio-kilat", icon: "code" },
+    ],
+  },
 ];
 
-const features = [
-  "Activity Tracking",
-  "Streaks",
-  "Challenges",
-  "Personal Records",
-  "Goals",
-  "Leaderboard",
-  "Social & Following",
-  "Authentication",
-  "User Profiles",
-];
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function ProjectCard({ project, index, total }: { project: Project; index: number; total: number }) {
+  const imageRight = index % 2 === 1;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+      className="grid overflow-hidden border border-[#D8D8D2] bg-[#F3F1EC] lg:grid-cols-2"
+    >
+
+      {/* Project visual */}
+      <div
+        className={`group relative min-h-90 overflow-hidden bg-[#EAE8E2] md:min-h-125 lg:min-h-full ${
+          imageRight ? "lg:order-2" : ""
+        }`}
+      >
+
+        <motion.img
+          src={project.image.src}
+          alt={project.image.alt}
+          loading="lazy"
+          whileHover={{ scale: 1.035 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
+        <div className="pointer-events-none absolute inset-0 bg-black/5 transition-colors duration-500 group-hover:bg-transparent" />
+
+        <span className="absolute bottom-6 left-6 z-10 bg-[#171717] px-4 py-2 text-[10px] font-medium tracking-[0.2em] text-white">
+          PROJECT / {project.number} — {project.title.toUpperCase()}
+        </span>
+      </div>
+
+      {/* Project information */}
+      <div className="flex flex-col justify-between p-8 md:p-12 lg:p-14">
+
+        <div>
+
+          {/* Project label */}
+          <div className="mb-8 flex items-center justify-between">
+            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#647C8E]">
+              {project.label}
+            </span>
+
+            <span className="text-xs text-[#777777]">
+              {pad(index + 1)} / {pad(total)}
+            </span>
+          </div>
+
+          {/* Project title */}
+          <h3 className="display-font text-4xl font-semibold tracking-tight text-[#171717] md:text-5xl">
+            {project.title}
+          </h3>
+
+          <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#777777]">
+            {project.subtitle}
+          </p>
+
+          {/* Project overview */}
+          <div className="mt-8 space-y-4">
+            {project.overview.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="text-sm leading-8 text-[#666666] md:text-base">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          {/* Technology stack */}
+          <div className="mt-9">
+            <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#777777]">
+              {project.stackLabel}
+            </p>
+
+            <div className="flex flex-wrap gap-x-5 gap-y-3">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="border-b border-[#D8D8D2] pb-1 text-xs font-medium text-[#555555] transition-colors duration-200 hover:border-[#647C8E] hover:text-[#647C8E]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Core features */}
+          <div className="mt-9">
+            <div className="mb-5 flex items-center justify-between">
+              <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#777777]">
+                Core Features
+              </p>
+
+              <span className="text-[10px] text-[#999999]">
+                {pad(project.features.length)} FEATURES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+              {project.features.map((feature, i) => (
+                <div
+                  key={feature}
+                  className="border-t border-[#D8D8D2] pt-3"
+                >
+                  <span className="mb-2 block text-[9px] tabular-nums text-[#999999]">
+                    {pad(i + 1)}
+                  </span>
+
+                  <span className="text-xs leading-5 text-[#555555]">
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Project metadata */}
+          <div className="mt-9 grid grid-cols-2 gap-5 border-t border-[#D8D8D2] pt-6">
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#999999]">
+                My Role
+              </p>
+
+              <p className="mt-2 text-sm font-medium text-[#171717]">
+                {project.role}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#999999]">
+                Platform
+              </p>
+
+              <p className="mt-2 text-sm font-medium text-[#171717]">
+                {project.platform}
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Project links */}
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#D8D8D2] pt-7">
+          {project.links.map((link) => (
+            <motion.a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ x: 4 }}
+              className="group inline-flex items-center gap-3 text-sm font-medium text-[#171717] transition-colors hover:text-[#647C8E]"
+            >
+              {link.icon === "live" ? <Globe size={17} /> : <Code2 size={17} />}
+
+              {link.label}
+
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function SelectedWork() {
   return (
@@ -52,182 +294,19 @@ export default function SelectedWork() {
           </p>
         </motion.div>
 
-        {/* Featured project */}
-        <motion.article
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="grid overflow-hidden border border-[#D8D8D2] bg-[#F3F1EC] lg:grid-cols-2"
-        >
-
-          {/* Project visual */}
-          <div className="group relative min-h-90 overflow-hidden bg-[#EAE8E2] md:min-h-125 lg:min-h-full">
-
-            <motion.img
-              src="/images/paceup-showcase.png"
-              alt="PaceUp fitness application showcasing activity tracking, challenges, goals and personal records"
-              loading="lazy"
-              whileHover={{ scale: 1.035 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-
-            <div className="pointer-events-none absolute inset-0 bg-black/5 transition-colors duration-500 group-hover:bg-transparent" />
-
-            <span className="absolute bottom-6 left-6 z-10 bg-[#171717] px-4 py-2 text-[10px] font-medium tracking-[0.2em] text-white">
-              PROJECT / 001 — PACEUP
-            </span>
-          </div>
-
-          {/* Project information */}
-          <div className="flex flex-col justify-between p-8 md:p-12 lg:p-14">
-
-            <div>
-
-              {/* Project label */}
-              <div className="mb-8 flex items-center justify-between">
-                <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#647C8E]">
-                  Featured Project
-                </span>
-
-                <span className="text-xs text-[#777777]">
-                  01 / 01
-                </span>
-              </div>
-
-              {/* Project title */}
-              <h3 className="display-font text-4xl font-semibold tracking-tight text-[#171717] md:text-5xl">
-                PaceUp
-              </h3>
-
-              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#777777]">
-                Fitness & Social Mobile Application
-              </p>
-
-              {/* Project overview */}
-              <div className="mt-8 space-y-4">
-                <p className="text-sm leading-8 text-[#666666] md:text-base">
-                  PaceUp is a fitness and social mobile application
-                  designed to make physical activity more engaging
-                  through activity tracking, personal goals,
-                  challenges, performance records and community
-                  interaction.
-                </p>
-
-                <p className="text-sm leading-8 text-[#666666] md:text-base">
-                  I led the product and engineering development,
-                  building the Flutter mobile application and
-                  C# / .NET backend. The platform uses PostgreSQL
-                  and Supabase for data management and backend
-                  services.
-                </p>
-              </div>
-
-              {/* Technology stack */}
-              <div className="mt-9">
-                <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#777777]">
-                  Engineering Stack
-                </p>
-
-                <div className="flex flex-wrap gap-x-5 gap-y-3">
-                  {technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border-b border-[#D8D8D2] pb-1 text-xs font-medium text-[#555555] transition-colors duration-200 hover:border-[#647C8E] hover:text-[#647C8E]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Core features */}
-              <div className="mt-9">
-                <div className="mb-5 flex items-center justify-between">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#777777]">
-                    Core Features
-                  </p>
-
-                  <span className="text-[10px] text-[#999999]">
-                    09 FEATURES
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
-                  {features.map((feature, index) => (
-                    <div
-                      key={feature}
-                      className="border-t border-[#D8D8D2] pt-3"
-                    >
-                      <span className="mb-2 block text-[9px] tabular-nums text-[#999999]">
-                        0{index + 1}
-                      </span>
-
-                      <span className="text-xs leading-5 text-[#555555]">
-                        {feature}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Project metadata */}
-              <div className="mt-9 grid grid-cols-2 gap-5 border-t border-[#D8D8D2] pt-6">
-
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#999999]">
-                    My Role
-                  </p>
-
-                  <p className="mt-2 text-sm font-medium text-[#171717]">
-                    Product & Engineering
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#999999]">
-                    Platform
-                  </p>
-
-                  <p className="mt-2 text-sm font-medium text-[#171717]">
-                    Flutter · .NET API
-                  </p>
-                </div>
-
-              </div>
-            </div>
-
-            {/* Project links */}
-            <div className="mt-10 border-t border-[#D8D8D2] pt-7">
-
-              <motion.a
-                href="https://github.com/ruzzidanali/PaceUp"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ x: 4 }}
-                className="group inline-flex items-center gap-3 text-sm font-medium text-[#171717] transition-colors hover:text-[#647C8E]"
-              >
-                <Code2 size={17} />
-
-                View source code
-
-                <ArrowUpRight
-                  size={15}
-                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
-              </motion.a>
-
-            </div>
-          </div>
-        </motion.article>
+        {/* Projects */}
+        <div className="space-y-6">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} total={projects.length} />
+          ))}
+        </div>
 
         {/* Additional projects */}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              02 / More Projects
+              03 / More Projects
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
@@ -237,7 +316,7 @@ export default function SelectedWork() {
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              03 / Experiments
+              04 / Experiments
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
