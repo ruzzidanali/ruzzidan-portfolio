@@ -90,6 +90,40 @@ const projects: Project[] = [
       { label: "View source code", href: "https://github.com/ruzzidanali/studio-kilat", icon: "code" },
     ],
   },
+  {
+    slug: "github-skyline",
+    number: "003",
+    label: "Creative Development",
+    title: "GitHub Skyline",
+    subtitle: "3D Contribution City · Live GitHub Data",
+    image: {
+      src: "/images/github-skyline-showcase.jpg",
+      alt: "GitHub Skyline: a white board of contribution towers in a stylised Kuala Lumpur, with the Petronas Twin Towers in KLCC Park, KL Tower, elevated trains and a hospital",
+    },
+    overview: [
+      "GitHub Skyline turns my GitHub contributions into a 3D city: every day of the year is a tower on a white architect's-model board, its height set by how much I shipped that day, pulled live from GitHub's API.",
+      "Around the board I built a stylised Kuala Lumpur in React Three Fiber: KLCC, Merdeka 118, TRX and KL Tower modelled in code, KLIA with planes taking off, the Sepang circuit traced from satellite imagery with F1 cars lapping it, elevated LRT and MRT lines, traffic and people, the real KL time of day with afternoon thunderstorms, and sound that changes with where you zoom.",
+    ],
+    stackLabel: "Front-end Stack",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js / R3F", "GLSL", "Web Audio", "GitHub API"],
+    features: [
+      "Live GitHub Data",
+      "3D Contribution Board",
+      "KL Landmarks",
+      "KLIA & Sepang",
+      "Trains, Traffic & People",
+      "Real KL Time & Storms",
+      "Free-Roam Explore",
+      "Spatial Sound",
+      "Poster & STL Export",
+    ],
+    role: "Design & Front-end",
+    platform: "Next.js · Vercel",
+    links: [
+      { label: "Visit live site", href: "https://github-skyline-delta.vercel.app", icon: "live" },
+      { label: "View source code", href: "https://github.com/ruzzidanali/github-skyline", icon: "code" },
+    ],
+  },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -306,7 +340,7 @@ export default function SelectedWork() {
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              03 / More Projects
+              04 / More Projects
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
@@ -316,7 +350,7 @@ export default function SelectedWork() {
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              04 / Experiments
+              05 / Experiments
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
