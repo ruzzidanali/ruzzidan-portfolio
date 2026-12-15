@@ -1,7 +1,8 @@
+"use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
 import { Menu } from "lucide-react";
+import { useReveal } from "@/lib/reveal";
 
 import {
   Sheet,
@@ -21,6 +22,8 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -38,15 +41,16 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <motion.header
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+    <header
+      ref={scope}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled
           ? "border-b border-[#D8D8D2] bg-[#F3F1EC]"
           : "border-b border-transparent bg-transparent"
       }`}
+      data-reveal="load"
+      data-y="-30"
+      data-duration="0.6"
     >
       <nav className="mx-auto flex h-20 max-w-360 items-center justify-between px-6 md:px-12 lg:px-16">
         {/* Logo */}
@@ -134,6 +138,6 @@ export default function Navbar() {
           </SheetContent>
         </Sheet>
       </nav>
-    </motion.header>
+    </header>
   );
 }

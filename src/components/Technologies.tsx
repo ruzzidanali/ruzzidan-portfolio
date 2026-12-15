@@ -1,5 +1,6 @@
+"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import {
   Code2,
   Globe2,
@@ -8,6 +9,7 @@ import {
   Server,
   Workflow,
 } from "lucide-react";
+import { useReveal } from "@/lib/reveal";
 
 const categories = [
   {
@@ -22,14 +24,14 @@ const categories = [
     title: "Frontend Development",
     description: "Creating responsive and interactive web experiences.",
     icon: Globe2,
-    technologies: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+    technologies: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "GSAP", "Three.js / R3F", "Web Push", "HTML", "CSS"],
   },
   {
     number: "03",
     title: "Mobile Development",
     description: "Developing cross-platform mobile applications.",
     icon: Smartphone,
-    technologies: ["Flutter", "Dart"],
+    technologies: ["Flutter", "Dart", "Installable Web Apps (PWA)"],
   },
   {
     number: "04",
@@ -43,7 +45,7 @@ const categories = [
     title: "DevOps & Infrastructure",
     description: "Managing development workflows, deployments and environments.",
     icon: Server,
-    technologies: ["Docker", "Git", "GitHub", "Render"],
+    technologies: ["Docker", "Git", "GitHub", "GitHub Actions", "Vercel", "Render", "Cloudflare Turnstile"],
   },
   {
     number: "06",
@@ -55,34 +57,22 @@ const categories = [
 ];
 
 export default function Technologies() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 25,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
 
   return (
     <section
+      ref={scope}
       id="technologies"
       className="bg-[#F3F1EC] px-6 py-28 md:py-36"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+        <div
           className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          data-reveal
+          data-amount="0.3"
         >
           <div>
             <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.3em] text-[#647C8E]">
@@ -99,7 +89,7 @@ export default function Technologies() {
             Tools and technologies I use to build applications,
             develop backend systems and solve practical problems.
           </p>
-        </motion.div>
+        </div>
 
         {/* Technology categories */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -107,20 +97,13 @@ export default function Technologies() {
             const Icon = category.icon;
 
             return (
-              <motion.article
+              <article
                 key={category.number}
-                initial="hidden"
-                whileInView="visible"
-                variants={reveal}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.6,
-                  delay: shouldReduceMotion ? 0 : (index % 2) * 0.1,
-                }}
-                whileHover={
-                  shouldReduceMotion ? undefined : { y: -3 }
-                }
-                className="group border border-[#D8D6D0] bg-[#F7F6F2] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9"
+                className="group border border-[#D8D6D0] bg-[#F7F6F2] p-7 transition-[color,background-color,border-color,translate] duration-300 hover:border-[#647C8E] md:p-9 motion-safe:hover:-translate-y-[3px]"
+                data-reveal
+                data-duration="0.6"
+                data-delay={(index % 2) * 0.1}
+                data-amount="0.15"
               >
 
                 {/* Category header */}
@@ -160,26 +143,22 @@ export default function Technologies() {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
 
         {/* Closing statement */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <div
           className="mt-16 border-t border-[#D8D6D0] pt-7"
+          data-reveal
         >
           <p className="max-w-2xl text-sm leading-7 text-[#777777]">
             My focus is not limited to a particular technology.
             I enjoy understanding the problem first, then choosing
             the right tools to build a practical and maintainable solution.
           </p>
-        </motion.div>
+        </div>
 
       </div>
     </section>
