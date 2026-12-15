@@ -124,6 +124,40 @@ const projects: Project[] = [
       { label: "View source code", href: "https://github.com/ruzzidanali/github-skyline", icon: "code" },
     ],
   },
+  {
+    slug: "kl-transit-map",
+    number: "004",
+    label: "Product Engineering",
+    title: "KL Transit Map",
+    subtitle: "Live Rapid KL Rail Map · Installable Web App",
+    image: {
+      src: "/images/kl-transit-showcase.jpg",
+      alt: "KL Transit Map: the Rapid KL rail map with a Kajang to Gombak trip planned on desktop, and two phones showing a live rider report at Masjid Jamek and a trip from Putra Heights to Titiwangsa",
+    },
+    overview: [
+      "KL Transit Map is a live map of Kuala Lumpur's LRT, MRT and Monorail lines, built from Rapid KL's open GTFS data. It plans trips (leave now or arrive by a time), shows trains moving on the map and includes a first-timer guide in Bahasa Melayu and English.",
+      "Riders can report what's happening at a station, Waze-style, with no sign-in. Other riders confirm or clear each report, it updates on every phone in real time, and push alerts warn people following that station. Because it's open to the public, I built in the trust side too: saved trips stay on the phone, locations are rounded, every report and vote passes a bot check and per-device and per-network limits, and there's a private moderation panel and a strict security policy.",
+    ],
+    stackLabel: "Engineering Stack",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Supabase", "Web Push", "PWA", "Cloudflare Turnstile"],
+    features: [
+      "Trip Planner & Arrive By",
+      "Live Train Simulation",
+      "Rider Reports",
+      "Realtime Updates",
+      "Push Alerts",
+      "Installable & Offline",
+      "BM / EN",
+      "First-Timer Guide",
+      "Privacy by Design",
+    ],
+    role: "Product & Engineering",
+    platform: "Next.js · Supabase · Vercel",
+    links: [
+      { label: "Visit live site", href: "https://kl-transit-map.vercel.app", icon: "live" },
+      { label: "View source code", href: "https://github.com/ruzzidanali/kl-transit-map", icon: "code" },
+    ],
+  },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -340,7 +374,7 @@ export default function SelectedWork() {
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              04 / More Projects
+              05 / More Projects
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
@@ -350,7 +384,7 @@ export default function SelectedWork() {
 
           <div className="group border border-dashed border-[#C9C7C0] p-7 transition-colors duration-300 hover:border-[#647C8E] md:p-9">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#999999]">
-              05 / Experiments
+              06 / Experiments
             </span>
 
             <p className="mt-5 text-sm text-[#777777] transition-colors group-hover:text-[#171717]">
