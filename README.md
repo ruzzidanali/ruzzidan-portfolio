@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# Ruzzidan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Muhammad Ruzzidan, Full Stack Developer based in Malaysia.
 
-Currently, two official plugins are available:
+**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · GSAP (ScrollTrigger) · shadcn/ui on Base UI · Vercel Analytics
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run typecheck
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+`/ui-playground` shows the shadcn/ui components while running `npm run dev` (it is hidden in production).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How the animations work
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Sections fade up into place with GSAP. An element opts in with data attributes, read by `useReveal()` in `src/lib/reveal.ts`:
 
-```
+| Attribute | Meaning |
+|---|---|
+| `data-reveal` | Fade up once when scrolled into view (`data-reveal="load"` plays on page load) |
+| `data-y` | Start offset in px (default 25) |
+| `data-duration` / `data-delay` | Seconds (default 0.7 / 0) |
+| `data-amount` | How much of the element must be visible first, 0–1 |
+| `data-bob` | Gentle endless up-and-down (the hero's scroll arrow) |
+
+With "reduce motion" switched on, elements only fade. Hover effects are plain CSS (Tailwind `motion-safe:` classes).
+
+## Structure
+
+- `src/app/` — layout (metadata, fonts, analytics), home page, dev-only UI playground
+- `src/components/` — page sections: Navbar, Hero, SelectedWork, About, Experience, Technologies, Contact
+- `public/images/` — project showcase images

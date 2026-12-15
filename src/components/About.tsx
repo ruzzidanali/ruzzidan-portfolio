@@ -1,6 +1,8 @@
+"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useReveal } from "@/lib/reveal";
 
 const interests = [
   "Backend Development",
@@ -33,47 +35,32 @@ const principles = [
 ];
 
 export default function About() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 25,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
 
   return (
     <section
+      ref={scope}
       id="about"
       className="bg-[#F3F1EC] px-6 py-28 md:py-36"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section label */}
-        <motion.p
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <p
           className="mb-16 text-[11px] font-medium uppercase tracking-[0.3em] text-[#647C8E]"
+          data-reveal
+          data-duration="0.6"
         >
           02 / A Little About Me
-        </motion.p>
+        </p>
 
         <div className="grid gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-24">
 
           {/* Left: Main introduction */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            variants={reveal}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
+          <div
+            data-reveal
+            data-amount="0.2"
           >
             <h2 className="display-font text-4xl font-semibold leading-[1.12] tracking-[-0.055em] text-[#171717] md:text-6xl">
               I enjoy building things that solve{" "}
@@ -121,19 +108,14 @@ export default function About() {
                 building the right solution.
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Developer interests */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            variants={reveal}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.7,
-              delay: shouldReduceMotion ? 0 : 0.15,
-            }}
+          <div
             className="flex flex-col"
+            data-reveal
+            data-delay="0.15"
+            data-amount="0.2"
           >
 
             {/* Background */}
@@ -176,13 +158,9 @@ export default function About() {
 
               <div className="space-y-6">
                 {principles.map((item) => (
-                  <motion.div
+                  <div
                     key={item.number}
-                    whileHover={
-                      shouldReduceMotion ? undefined : { x: 4 }
-                    }
-                    transition={{ duration: 0.2 }}
-                    className="flex gap-5"
+                    className="flex gap-5 transition-transform duration-200 motion-safe:hover:translate-x-1"
                   >
                     <span className="pt-1 text-[10px] tracking-wider text-[#647C8E]">
                       {item.number}
@@ -197,7 +175,7 @@ export default function About() {
                         {item.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -214,7 +192,7 @@ export default function About() {
                 className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
               />
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

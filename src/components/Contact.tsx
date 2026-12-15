@@ -1,36 +1,25 @@
+"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { useReveal } from "@/lib/reveal";
 import LinkedinIcon from "./icons/LinkedinIcon";
 
 export default function Contact() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 25,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
 
   return (
     <footer
+      ref={scope}
       id="contact"
       className="bg-[#171717] px-6 py-24 text-[#F3F1EC] md:py-32"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section introduction */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <div
+          data-reveal
         >
           <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.3em] text-[#8DA3B2]">
             05 / Get In Touch
@@ -48,29 +37,19 @@ export default function Contact() {
             I'm always open to discussing software development, interesting
             projects and opportunities to build meaningful solutions.
           </p>
-        </motion.div>
+        </div>
 
         {/* Contact links */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.7,
-            delay: shouldReduceMotion ? 0 : 0.15,
-          }}
+        <div
           className="mt-16 grid border-t border-[#3A3A3A] md:grid-cols-2"
+          data-reveal
+          data-delay="0.15"
         >
 
           {/* Email */}
-          <motion.a
+          <a
             href="mailto:ruzzidan25@gmail.com"
-            whileHover={
-              shouldReduceMotion ? undefined : { x: 4 }
-            }
-            transition={{ duration: 0.2 }}
-            className="group flex items-center justify-between border-b border-[#3A3A3A] py-8 transition-colors hover:text-[#8DA3B2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DA3B2] md:border-r md:pr-10"
+            className="group flex items-center justify-between border-b border-[#3A3A3A] py-8 transition-[color,background-color,border-color,translate] hover:text-[#8DA3B2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DA3B2] md:border-r md:pr-10 duration-200 motion-safe:hover:translate-x-1"
           >
             <div className="flex items-center gap-5">
               <Mail size={21} strokeWidth={1.5} />
@@ -90,18 +69,14 @@ export default function Contact() {
               size={20}
               className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             />
-          </motion.a>
+          </a>
 
           {/* LinkedIn */}
-          <motion.a
+          <a
             href="https://www.linkedin.com/in/ruzzidanali/"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={
-              shouldReduceMotion ? undefined : { x: 4 }
-            }
-            transition={{ duration: 0.2 }}
-            className="group flex items-center justify-between border-b border-[#3A3A3A] py-8 transition-colors hover:text-[#8DA3B2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DA3B2] md:pl-10"
+            className="group flex items-center justify-between border-b border-[#3A3A3A] py-8 transition-[color,background-color,border-color,translate] hover:text-[#8DA3B2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DA3B2] md:pl-10 duration-200 motion-safe:hover:translate-x-1"
           >
             <div className="flex items-center gap-5">
               <LinkedinIcon width={21} height={21} />
@@ -121,8 +96,8 @@ export default function Contact() {
               size={20}
               className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             />
-          </motion.a>
-        </motion.div>
+          </a>
+        </div>
 
         {/* Footer bottom */}
         <div className="mt-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">

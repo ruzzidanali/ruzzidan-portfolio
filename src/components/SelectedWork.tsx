@@ -1,6 +1,8 @@
+"use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowUpRight, Code2, Globe } from "lucide-react";
+import { useReveal } from "@/lib/reveal";
 
 type ProjectLink = {
   label: string;
@@ -166,12 +168,12 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
   const imageRight = index % 2 === 1;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8 }}
+    <article
       className="grid overflow-hidden border border-[#D8D8D2] bg-[#F3F1EC] lg:grid-cols-2"
+      data-reveal
+      data-y="35"
+      data-duration="0.8"
+      data-amount="0.2"
     >
 
       {/* Project visual */}
@@ -181,13 +183,11 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
         }`}
       >
 
-        <motion.img
+        <img
           src={project.image.src}
           alt={project.image.alt}
           loading="lazy"
-          whileHover={{ scale: 1.035 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:hover:scale-[1.035]"
         />
 
         <div className="pointer-events-none absolute inset-0 bg-black/5 transition-colors duration-500 group-hover:bg-transparent" />
@@ -308,13 +308,12 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
         {/* Project links */}
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#D8D8D2] pt-7">
           {project.links.map((link) => (
-            <motion.a
+            <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ x: 4 }}
-              className="group inline-flex items-center gap-3 text-sm font-medium text-[#171717] transition-colors hover:text-[#647C8E]"
+              className="group inline-flex items-center gap-3 text-sm font-medium text-[#171717] transition-[color,background-color,border-color,translate] hover:text-[#647C8E] duration-200 motion-safe:hover:translate-x-1"
             >
               {link.icon === "live" ? <Globe size={17} /> : <Code2 size={17} />}
 
@@ -324,26 +323,30 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
                 size={15}
                 className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
               />
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export default function SelectedWork() {
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
   return (
-    <section id="work" className="bg-[#EAE8E2] px-6 py-28 md:py-36">
+    <section
+      ref={scope}
+      id="work"
+      className="bg-[#EAE8E2] px-6 py-28 md:py-36"
+    >
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+        <div
           className="mb-16 flex flex-col justify-between gap-5 md:mb-20 md:flex-row md:items-end"
+          data-reveal
+          data-amount="0.3"
         >
           <div>
             <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.3em] text-[#647C8E]">
@@ -360,7 +363,7 @@ export default function SelectedWork() {
             A collection of applications and systems built through
             engineering, experimentation and problem-solving.
           </p>
-        </motion.div>
+        </div>
 
         {/* Projects */}
         <div className="space-y-6">

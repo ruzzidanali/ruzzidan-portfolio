@@ -1,6 +1,7 @@
+"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-
+import { useRef } from "react";
+import { useReveal } from "@/lib/reveal";
 const experiences = [
   {
     period: "SEP 2025 — PRESENT",
@@ -95,31 +96,22 @@ const experiences = [
 ];
 
 export default function Experience() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 25,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+  const scope = useRef<HTMLElement>(null);
+  useReveal(scope);
 
   return (
-    <section id="experience" className="bg-[#EAE8E2] px-6 py-28 md:py-36">
+    <section
+      ref={scope}
+      id="experience"
+      className="bg-[#EAE8E2] px-6 py-28 md:py-36"
+    >
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+        <div
           className="mb-20 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          data-reveal
+          data-amount="0.3"
         >
           <div>
             <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.3em] text-[#647C8E]">
@@ -136,7 +128,7 @@ export default function Experience() {
             Professional experience across software development, backend
             engineering, data integration and business systems.
           </p>
-        </motion.div>
+        </div>
 
         {/* Experience timeline */}
         <div className="relative">
@@ -146,17 +138,12 @@ export default function Experience() {
 
           <div className="space-y-16 md:space-y-20">
             {experiences.map((experience, index) => (
-              <motion.article
+              <article
                 key={`${experience.company}-${experience.position}`}
-                initial="hidden"
-                whileInView="visible"
-                variants={reveal}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.7,
-                  delay: shouldReduceMotion ? 0 : index * 0.1,
-                }}
                 className="relative grid gap-8 pl-10 md:grid-cols-[190px_1fr] md:gap-16 md:pl-0"
+                data-reveal
+                data-delay={index * 0.1}
+                data-amount="0.1"
               >
 
                 {/* Timeline marker */}
@@ -195,13 +182,9 @@ export default function Experience() {
                   {/* Projects */}
                   <div className="mt-10 space-y-9">
                     {experience.projects.map((project, projectIndex) => (
-                      <motion.div
+                      <div
                         key={project.name}
-                        whileHover={
-                          shouldReduceMotion ? undefined : { x: 3 }
-                        }
-                        transition={{ duration: 0.2 }}
-                        className="border-l border-[#D0CEC7] pl-5"
+                        className="border-l border-[#D0CEC7] pl-5 transition-transform duration-200 motion-safe:hover:translate-x-[3px]"
                       >
 
                         {/* Project title */}
@@ -231,29 +214,25 @@ export default function Experience() {
                             </span>
                           ))}
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
 
         {/* Closing note */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={reveal}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <div
           className="mt-20 border-t border-[#D0CEC7] pt-8"
+          data-reveal
         >
           <p className="text-xs leading-7 text-[#777777]">
             Every role has been an opportunity to learn, build practical
             solutions and grow as a software engineer.
           </p>
-        </motion.div>
+        </div>
 
       </div>
     </section>
