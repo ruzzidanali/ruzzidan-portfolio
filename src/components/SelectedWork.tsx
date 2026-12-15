@@ -16,7 +16,7 @@ type Project = {
   label: string;
   title: string;
   subtitle: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; width: number; height: number };
   overview: string[];
   stackLabel: string;
   stack: string[];
@@ -35,6 +35,8 @@ const projects: Project[] = [
     subtitle: "Fitness & Social Mobile Application",
     image: {
       src: "/images/paceup-showcase.png",
+      width: 1920,
+      height: 1080,
       alt: "PaceUp fitness application showcasing activity tracking, challenges, goals and personal records",
     },
     overview: [
@@ -66,6 +68,8 @@ const projects: Project[] = [
     subtitle: "Interactive Agency Website · Concept",
     image: {
       src: "/images/studio-kilat-showcase.jpg",
+      width: 2000,
+      height: 2000,
       alt: "Studio Kilat website: three phones showing the Monsoon Radio, Pasar Malam Live and Orchid Atlas app designs under the headline Digital work that strikes",
     },
     overview: [
@@ -100,6 +104,8 @@ const projects: Project[] = [
     subtitle: "3D Contribution City · Live GitHub Data",
     image: {
       src: "/images/github-skyline-showcase.jpg",
+      width: 2000,
+      height: 2000,
       alt: "GitHub Skyline: a white board of contribution towers in a stylised Kuala Lumpur, with the Petronas Twin Towers in KLCC Park, KL Tower, elevated trains and a hospital",
     },
     overview: [
@@ -134,6 +140,8 @@ const projects: Project[] = [
     subtitle: "Live Rapid KL Rail Map · Installable Web App",
     image: {
       src: "/images/kl-transit-showcase.jpg",
+      width: 2000,
+      height: 2000,
       alt: "KL Transit Map: the Rapid KL rail map with a Kajang to Gombak trip planned on desktop, and two phones showing a live rider report at Masjid Jamek and a trip from Putra Heights to Titiwangsa",
     },
     overview: [
@@ -169,32 +177,42 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
 
   return (
     <article
-      className="grid overflow-hidden border border-[#D8D8D2] bg-[#F3F1EC] lg:grid-cols-2"
+      className="grid overflow-clip border border-[#D8D8D2] bg-[#F3F1EC] lg:grid-cols-2"
       data-reveal
       data-y="35"
       data-duration="0.8"
       data-amount="0.2"
     >
 
-      {/* Project visual */}
+      {/* Project visual: shown whole at its own shape, pinned while the text beside it scrolls */}
       <div
-        className={`group relative min-h-90 overflow-hidden bg-[#EAE8E2] md:min-h-125 lg:min-h-full ${
-          imageRight ? "lg:order-2" : ""
+        className={`border-b border-[#D8D8D2] bg-[#EAE8E2] p-4 md:p-6 lg:border-b-0 lg:p-8 ${
+          imageRight ? "lg:order-2 lg:border-l" : "lg:border-r"
         }`}
       >
+        <div className="lg:sticky lg:top-28">
+          <figure className="group overflow-hidden border border-[#D8D8D2] bg-[#F3F1EC]">
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.02]"
+            />
+          </figure>
 
-        <img
-          src={project.image.src}
-          alt={project.image.alt}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:hover:scale-[1.035]"
-        />
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <span className="bg-[#171717] px-4 py-2 text-[10px] font-medium tracking-[0.2em] text-white">
+              PROJECT / {project.number} — {project.title.toUpperCase()}
+            </span>
 
-        <div className="pointer-events-none absolute inset-0 bg-black/5 transition-colors duration-500 group-hover:bg-transparent" />
-
-        <span className="absolute bottom-6 left-6 z-10 bg-[#171717] px-4 py-2 text-[10px] font-medium tracking-[0.2em] text-white">
-          PROJECT / {project.number} — {project.title.toUpperCase()}
-        </span>
+            <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#999999] sm:block">
+              {project.platform}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Project information */}
