@@ -168,6 +168,42 @@ const projects: Project[] = [
       { label: "View source code", href: "https://github.com/ruzzidanali/kl-transit-map", icon: "code" },
     ],
   },
+  {
+    slug: "harga-barang",
+    number: "005",
+    label: "Data & Product Engineering",
+    title: "Harga Barang",
+    subtitle: "Grocery Price Finder · Government Open Data",
+    image: {
+      src: "/images/harga-barang-showcase.jpg",
+      width: 2000,
+      height: 2000,
+      alt: "Harga Barang: the price page for Beras Putih Cap Faiza Emas in Bachok with eight shops ranked cheapest first and a six-month price chart on desktop, and two phones showing which rice is sold in Bachok and a shopping list priced like a shop receipt",
+    },
+    overview: [
+      "Harga Barang answers a simple question for anyone in Malaysia: where is this item cheapest near me today? It's built on PriceCatcher, the government's open price data: around 2 million prices a month for about 800 everyday items at nearly 4,000 shops. Pick your district and search shows only what's actually sold there, with the cheapest local price and shops ranked from cheapest, plus a price trend for your state and the country.",
+      "Behind it is a C# / .NET 10 data pipeline that runs twice a day on GitHub Actions. It reads the monthly Parquet files, keeps the newest price per shop and builds daily and weekly averages, then bulk-loads them into PostgreSQL and merges them in one transaction. The first import processed 19.8 million rows in 90 seconds. The site can only read the data through SQL functions, and storage stays around 60 MB because raw rows are never kept. The shopping list works out the cheapest single shop for your whole basket and stays on your phone, with no account needed.",
+    ],
+    stackLabel: "Engineering Stack",
+    stack: ["C#", ".NET 10", "PostgreSQL", "Supabase", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "GitHub Actions"],
+    features: [
+      "Prices in Your District",
+      "Cheapest Shop Ranking",
+      "Price Trend Charts",
+      "Shopping List Optimiser",
+      "Shareable Lists",
+      "Twice-Daily Data Pipeline",
+      "BM / EN",
+      "Installable & Offline",
+      "No Sign-in",
+    ],
+    role: "Product & Engineering",
+    platform: "Next.js · .NET · Supabase · Vercel",
+    links: [
+      { label: "Visit live site", href: "https://hargabarang-my.vercel.app", icon: "live" },
+      { label: "View source code", href: "https://github.com/ruzzidanali/harga-barang", icon: "code" },
+    ],
+  },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
